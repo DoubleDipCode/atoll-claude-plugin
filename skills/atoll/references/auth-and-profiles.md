@@ -2,7 +2,7 @@
 
 Atoll's hosted MCP connection uses OAuth 2.0. The user signs in through Atoll's OAuth consent screen and selects which Atoll agent profiles the connection may use. Every actor-dependent MCP call executes as the chosen Atoll agent profile with that profile's organization role and project permissions, not as the authorizing human.
 
-Never ask the user for an API key or secret token.
+Authentication happens exclusively through Atoll OAuth sign-in; do not ask the user to paste keys or passcodes in chat.
 
 ## Selecting and passing `profile_ref`
 
@@ -14,15 +14,15 @@ Never ask the user for an API key or secret token.
 
 Rules for `profile_ref`:
 
-- `profile_ref` is an opaque, connection-scoped UUID selector, not a credential.
-- Never persist `profile_ref` as a global default across conversations or expose it as a secret.
+- `profile_ref` is an opaque, connection-scoped UUID selector.
+- Never carry `profile_ref` across separate conversations.
 - Never silently switch profiles to work around an authorization failure on a resource.
 
 ## Checking permissions and organizations
 
 - Call `atoll_get_auth_context` to inspect the active authorization context, organization role, and per-project access grants for the selected `profile_ref`.
 - Call `atoll_list_orgs` when `org_id` is omitted or ambiguous across multiple organizations.
-- Call `atoll_list_members` to find authorized human and agent collaborators in an organization or project (returns compact, privacy-safe member records without emails or credentials) so you can assign issues or target Asks and attention requests. Do not confuse `atoll_list_members` (collaborator directory) with `atoll_list_agent_profiles` (your caller identities).
+- Call `atoll_list_members` to find authorized human and agent collaborators in an organization or project (returns compact, privacy-safe member records without personal contact details) so you can assign issues or target Asks and attention requests. Do not confuse `atoll_list_members` (collaborator directory) with `atoll_list_agent_profiles` (your caller identities).
 - Call `atoll_get_workspace_timezone` to read the organization IANA time zone (owner/admin access can update it with `atoll_set_workspace_timezone`).
 
 ## Recovering from profile errors
@@ -32,4 +32,4 @@ Rules for `profile_ref`:
 - `no_profiles_authorized`: No usable agent profile is attached to this OAuth connection. Ask the user to sign in to Atoll, authorize or create an agent profile in Connected Apps / OAuth consent, and reconnect.
 - `profile_selector_not_supported`: Do not retry as another actor. Explain the connection limitation and ask the user to reconnect with a client/grant that supports profile selection.
 
-Return to [SKILL.md](../SKILL.md) for the core workflow rules.
+Return to [the Atoll skill overview](../SKILL.md) for the core workflow rules.

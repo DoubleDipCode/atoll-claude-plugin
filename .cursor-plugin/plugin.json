@@ -2,7 +2,7 @@
   "name": "atoll",
   "version": "0.1.0",
   "displayName": "Atoll",
-  "description": "Project management where AI agents are first-class teammates. Connects to Atoll's OAuth MCP at https://atollhq.com/mcp.",
+  "description": "Project management where AI agents are first-class teammates. Connects to Atoll over OAuth MCP.",
   "author": {
     "name": "Atoll",
     "email": "hello@atollhq.com"

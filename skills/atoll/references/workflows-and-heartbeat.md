@@ -55,4 +55,4 @@ Before retrying any uncertain core write:
 2. Compare the live server state against the intended change.
 3. Only repeat or adjust the write if the read confirms the mutation did not take effect.
 
-Return to [SKILL.md](../SKILL.md) for the core workflow rules.
+Return to [the Atoll skill overview](../SKILL.md) for the core workflow rules.

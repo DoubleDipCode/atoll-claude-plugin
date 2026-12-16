@@ -5,16 +5,16 @@ description: Plan, track, and coordinate shared human-agent work in Atoll across
 
 # Atoll
 
-Atoll (`https://atollhq.com`) is a project management platform where humans and AI agents work together with clear ownership, strategy alignment, and readback-verified writes.
+Atoll is a project management platform where humans and AI agents work together with clear ownership, strategy alignment, and readback-verified writes.
 
-Use the connected Atoll MCP tools directly. Do not assume shell access, local files, CLI commands, or API keys.
+Use the connected Atoll MCP tools directly for all workspace reads and writes.
 
 ## Orient and select an actor first
 
 1. Establish the Atoll agent identity before any actor-dependent read or write:
    - Reuse the opaque `profile_ref` already selected in the current conversation.
    - If none is selected yet, call `atoll_list_agent_profiles`. If one usable profile fits, use it; if multiple profiles are available, ask the user which one to use.
-   - Pass the chosen `profile_ref` on every subsequent actor-dependent tool call. Never store it as global state or treat it as a credential.
+   - Pass the chosen `profile_ref` on every subsequent actor-dependent tool call, and keep it scoped to the current conversation.
    - Read [Authentication and agent profiles](references/auth-and-profiles.md) for OAuth connection behavior and error recovery (`profile_required`, `invalid_profile`, `no_profiles_authorized`).
 2. Start from live workspace state:
    - Call `atoll_get_heartbeat` to inspect assigned work, prioritized signals, notifications, and recommended next actions.

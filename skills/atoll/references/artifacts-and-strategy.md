@@ -26,7 +26,7 @@ Atoll links strategy from top-level business direction down to execution:
 3. **KPI snapshots & sync**:
    - Inspect measurements with `atoll_list_kpi_snapshots` and `atoll_list_kpi_snapshots_with_provenance`.
    - Record new measurements with `atoll_record_kpi_snapshot` (optionally attributing an initiative or issue).
-   - Prepare or validate automated HTTP GET JSON polling configurations safely using `atoll_create_kpi_http_sync_draft` and `atoll_validate_kpi_http_sync_config` (uses secret reference placeholders, never raw credentials).
+   - Prepare or validate automated KPI data sync configurations safely using `atoll_create_kpi_http_sync_draft` and `atoll_validate_kpi_http_sync_config` (using stored reference IDs rather than raw values).
 4. **Initiatives** (`atoll_list_initiatives`, `atoll_get_initiative`, `atoll_create_initiative`, `atoll_update_initiative`): Execution bets linked to goals and expected KPI impacts.
    - Link/unlink expected KPI impacts: `atoll_link_initiative_kpi`, `atoll_unlink_initiative_kpi`.
    - Link/unlink issues and milestones: `atoll_link_initiative_issue`, `atoll_unlink_initiative_issue`, `atoll_link_initiative_milestone`, `atoll_unlink_initiative_milestone`.
@@ -44,6 +44,6 @@ Products are optional organization-owned metadata groupings (`atoll_list_product
 
 ## Strategy audit
 
-Call `atoll_get_strategy_audit` to diagnose structural gaps in the visible strategy chain (for example, orphaned initiatives, goals missing KPIs, KPIs missing targets or recent snapshots, or initiatives without KPI impacts), then remediate each finding with the typed strategy tools and re-run `atoll_get_strategy_audit` to confirm.
+Call `atoll_get_strategy_audit` to diagnose structural gaps in the visible strategy chain (for example, orphaned initiatives, goals missing KPIs, KPIs missing targets or recent snapshots, or initiatives without KPI impacts), then remediate each finding with the typed strategy tools and repeat `atoll_get_strategy_audit` to confirm.
 
-Return to [SKILL.md](../SKILL.md) for the core workflow rules.
+Return to [the Atoll skill overview](../SKILL.md) for the core workflow rules.

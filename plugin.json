@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "atoll",
   "version": "0.1.0",
   "description": "Connect Cursor and Grok Bot to Atoll through an OAuth-secured MCP server. Inspect heartbeat, projects, issues, goals, KPIs, and initiatives.",
