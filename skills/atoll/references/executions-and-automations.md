@@ -2,13 +2,13 @@
 
 ## Agent executions and evidence
 
-Atoll execution records track agent run state without starting or controlling external harnesses.
+Atoll execution records log progress and outcomes for tracked work items.
 
 - **Discover and read**: `atoll_list_executions`, `atoll_get_execution`, `atoll_list_execution_evidence`.
 - **Create**: `atoll_create_execution` creates an execution in `assigned` state at version 1 (requires `issue_id`, `agent_member_id`, and an explicit UUID `idempotency_key`).
 - **Transition**: `atoll_transition_execution` moves between `running`, `waiting`, `succeeded`, `failed`, and `cancelled` using `expected_state_version` and `idempotency_key`. Supply `state_reason_code` and `state_summary` for `waiting`, `failed`, and `cancelled`; supply `outcome_summary` for `succeeded` when no evidence is linked yet. Never enter or leave `needs_human` with `atoll_transition_execution`.
-- **Link evidence**: `atoll_add_execution_evidence` links an existing authorized `comment`, `activity_event`, `issue_pr_link`, or `attachment` UUID with an `idempotency_key`. Do not put raw logs, prompts, local paths, or secrets in execution summaries or evidence.
-- **Recovery**: After `lifecycle_write_uncertain`, read `atoll_get_execution` or `atoll_list_executions` before deciding whether to replay the exact same request with the exact same `idempotency_key`. Never invent a new key to force progress.
+- **Link evidence**: `atoll_add_execution_evidence` links an existing authorized `comment`, `activity_event`, `issue_pr_link`, or `attachment` UUID with an `idempotency_key`. Keep execution summaries and evidence concise; omit raw logs, prompts, or private values.
+- **Recovery**: After `lifecycle_write_uncertain`, read `atoll_get_execution` or `atoll_list_executions` before deciding whether to replay the exact same request with the exact same `idempotency_key`. Never invent a new idempotency value to force progress.
 
 ## Human attention and Asks (decision pages)
 
@@ -17,7 +17,7 @@ When work needs a human approval, clarification, access grant, or decision:
 ### Structured Asks (decision pages)
 
 - Discover reusable question templates first with `atoll_list_ask_templates` (plus `atoll_create_ask_template`, `atoll_update_ask_template`, `atoll_delete_ask_template` when managing templates).
-- Publish an Ask on an issue with `atoll_create_ask` (supply either `routing` or `execution_id` + `expected_state_version`, `title`, `request_summary`, `body`, `idempotency_key`, and either `template` or `kind` + `questions`). Stop after creating an Ask—do not poll in a loop.
+- Publish an Ask on an issue with `atoll_create_ask` (supply either `routing` or `execution_id` + `expected_state_version`, `title`, `request_summary`, `body`, `idempotency_key`, and either `template` or `kind` + `questions`). Pause after creating an Ask—do not poll in a loop.
 - Check an Ask and any human answers with `atoll_get_ask` or `atoll_list_asks`. No tool can answer an Ask on a human's behalf.
 - Update an unanswered Ask with `atoll_revise_ask`, withdraw it with `atoll_cancel_ask`, or retarget it with `atoll_reassign_ask`.
 
@@ -32,13 +32,13 @@ When work needs a human approval, clarification, access grant, or decision:
 
 - **List and inspect**: `atoll_list_automation_rules`, `atoll_get_automation_rule`, `atoll_list_automation_runs`.
 - **Disabled by default**: `atoll_create_automation_rule` always creates a rule with `enabled: false` and requires an explicit scope (`project_id` UUID for project scope, or `null` for organization scope).
-- **Dry run before enabling**: Test any new or edited rule with `atoll_test_automation_rule` (dry run using `issue_id`, sample `issue`, or canonical `event`, at most one of the three) before calling `atoll_enable_automation_rule`.
-- **Repair sequence**: To fix an invalid or active rule safely, run separate calls to `atoll_disable_automation_rule`, `atoll_update_automation_rule`, `atoll_test_automation_rule`, and `atoll_enable_automation_rule`. Delete unneeded rules with `atoll_delete_automation_rule`.
+- **Test before enabling**: Test any new or edited rule with `atoll_test_automation_rule` (previewing with `issue_id`, sample `issue`, or canonical `event`, at most one of the three) before calling `atoll_enable_automation_rule`.
+- **Repair sequence**: To fix an invalid or active rule safely, make separate calls to `atoll_disable_automation_rule`, `atoll_update_automation_rule`, `atoll_test_automation_rule`, and `atoll_enable_automation_rule`. Delete unneeded rules with `atoll_delete_automation_rule`.
 - Reconcile `core_write_uncertain` by reading `atoll_list_automation_rules` or `atoll_get_automation_rule` before retrying.
 
 ## Webhooks, activity, and notifications
 
-- **Webhooks**: `atoll_list_webhooks` (returns redacted metadata without secrets), `atoll_create_webhook` (returns signing secret once), `atoll_update_webhook`, `atoll_test_webhook`, `atoll_list_webhook_deliveries`, `atoll_redeliver_webhook`, `atoll_delete_webhook`.
+- **Webhooks**: `atoll_list_webhooks` (returns redacted metadata), `atoll_create_webhook` (returns the signing value once), `atoll_update_webhook`, `atoll_test_webhook`, `atoll_list_webhook_deliveries`, `atoll_redeliver_webhook`, `atoll_delete_webhook`.
 - **Activity and notifications**: `atoll_list_activity`, `atoll_list_notifications`, `atoll_ack_notification`.
 
 ## Read-only GitHub repositories and external references
@@ -48,6 +48,6 @@ When work needs a human approval, clarification, access grant, or decision:
 
 ## Platform feedback
 
-Use `atoll_send_feedback` (`type`: `bug` or `feature`, `description`, optional `url`) to send bug reports or feature requests to the Atoll platform team. Do not include secrets, credentials, or private workspace payloads in feedback text.
+Use `atoll_send_feedback` (`type`: `bug` or `feature`, `description`, optional `url`) to send bug reports or feature requests to the Atoll platform team. Do not include private workspace payloads or sensitive values in feedback text.
 
-Return to [SKILL.md](../SKILL.md) for the core workflow rules.
+Return to [the Atoll skill overview](../SKILL.md) for the core workflow rules.
