@@ -1,8 +1,8 @@
 # Authentication and agent profiles
 
-Atoll's hosted MCP connection uses OAuth 2.0. The user signs in through Atoll's OAuth consent screen and selects which Atoll agent profiles the connection may use. Every actor-dependent MCP call executes as the chosen Atoll agent profile with that profile's organization role and project permissions, not as the authorizing human.
+Atoll's hosted MCP connection uses OAuth 2.0. The user signs in through Atoll's OAuth consent screen and selects which Atoll agent profiles the connection may use. Every actor-dependent MCP call acts as the chosen Atoll agent profile with that profile's organization role and project permissions, not as the authorizing human.
 
-Authentication happens exclusively through Atoll OAuth sign-in; do not ask the user to paste keys or passcodes in chat.
+Authentication happens exclusively through Atoll OAuth sign-in; do not ask the user to paste passcodes or sign-in codes in chat.
 
 ## Selecting and passing `profile_ref`
 

@@ -8,7 +8,7 @@ Atoll execution records log progress and outcomes for tracked work items.
 - **Create**: `atoll_create_execution` creates an execution in `assigned` state at version 1 (requires `issue_id`, `agent_member_id`, and an explicit UUID `idempotency_key`).
 - **Transition**: `atoll_transition_execution` moves between `running`, `waiting`, `succeeded`, `failed`, and `cancelled` using `expected_state_version` and `idempotency_key`. Supply `state_reason_code` and `state_summary` for `waiting`, `failed`, and `cancelled`; supply `outcome_summary` for `succeeded` when no evidence is linked yet. Never enter or leave `needs_human` with `atoll_transition_execution`.
 - **Link evidence**: `atoll_add_execution_evidence` links an existing authorized `comment`, `activity_event`, `issue_pr_link`, or `attachment` UUID with an `idempotency_key`. Keep execution summaries and evidence concise; omit raw logs, prompts, or private values.
-- **Recovery**: After `lifecycle_write_uncertain`, read `atoll_get_execution` or `atoll_list_executions` before deciding whether to replay the exact same request with the exact same `idempotency_key`. Never invent a new key to force progress.
+- **Recovery**: After `lifecycle_write_uncertain`, read `atoll_get_execution` or `atoll_list_executions` before deciding whether to replay the exact same request with the exact same `idempotency_key`. Never invent a new idempotency value to force progress.
 
 ## Human attention and Asks (decision pages)
 
@@ -32,7 +32,7 @@ When work needs a human approval, clarification, access grant, or decision:
 
 - **List and inspect**: `atoll_list_automation_rules`, `atoll_get_automation_rule`, `atoll_list_automation_runs`.
 - **Disabled by default**: `atoll_create_automation_rule` always creates a rule with `enabled: false` and requires an explicit scope (`project_id` UUID for project scope, or `null` for organization scope).
-- **Dry run before enabling**: Test any new or edited rule with `atoll_test_automation_rule` (dry run using `issue_id`, sample `issue`, or canonical `event`, at most one of the three) before calling `atoll_enable_automation_rule`.
+- **Test before enabling**: Test any new or edited rule with `atoll_test_automation_rule` (previewing with `issue_id`, sample `issue`, or canonical `event`, at most one of the three) before calling `atoll_enable_automation_rule`.
 - **Repair sequence**: To fix an invalid or active rule safely, make separate calls to `atoll_disable_automation_rule`, `atoll_update_automation_rule`, `atoll_test_automation_rule`, and `atoll_enable_automation_rule`. Delete unneeded rules with `atoll_delete_automation_rule`.
 - Reconcile `core_write_uncertain` by reading `atoll_list_automation_rules` or `atoll_get_automation_rule` before retrying.
 
