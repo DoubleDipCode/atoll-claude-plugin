@@ -11,6 +11,5 @@
   "repository": "https://github.com/DoubleDipCode/atoll-claude-plugin",
   "license": "MIT",
   "keywords": ["atoll", "mcp", "project-management", "agents", "heartbeat"],
-  "logo": "assets/atoll-logo.png",
   "category": "Productivity"
 }
