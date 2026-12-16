@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "atoll",
+  "displayName": "Atoll",
+  "version": "1.2.0",
+  "description": "Plan and execute shared human-agent work in Atoll through an OAuth-secured MCP connection.",
+  "author": {
+    "name": "Atoll",
+    "url": "https://atollhq.com"
+  },
+  "homepage": "https://docs.atollhq.com/integrations/mcp-server",
+  "repository": "https://github.com/DoubleDipCode/atoll-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "atoll",
+    "mcp",
+    "project-management",
+    "oauth"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.atollhq.com/integrations/mcp-server",
+  "supportUrl": "https://atollhq.com/support",
+  "privacyPolicyUrl": "https://atollhq.com/legal/privacy",
+  "termsOfServiceUrl": "https://atollhq.com/legal/terms",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
