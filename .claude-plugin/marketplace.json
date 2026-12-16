@@ -1,0 +1,15 @@
+{
+  "name": "atoll",
+  "description": "Atoll plugin marketplace for Claude Code, Cowork, and claude.ai.",
+  "owner": {
+    "name": "Atoll",
+    "url": "https://atollhq.com"
+  },
+  "plugins": [
+    {
+      "name": "atoll",
+      "source": "./",
+      "description": "Plan and execute shared human-agent work in Atoll through an OAuth-secured MCP connection."
+    }
+  ]
+}
